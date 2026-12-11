@@ -40,7 +40,7 @@ const Env = z.object({
 
 export const config = Env.parse(process.env)
 export type Config = z.infer<typeof Env>
-export const PUBLIC_BASE_URL = `https://${config.PUBLIC_BASE_DOMAIN}`
+export const PUBLIC_BASE_URL = `http://${config.PUBLIC_BASE_DOMAIN}:3100`
 
 // isAdminEmail is the one source of truth for who is admin.
 const ADMIN_EMAIL_SET = new Set(

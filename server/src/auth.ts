@@ -11,7 +11,7 @@ const secureCookies = config.NODE_ENV === 'production'
 
 export const auth = betterAuth({
   appName: config.BRAND_NAME,
-  baseURL: `https://${config.DASHBOARD_DOMAIN}`,
+  baseURL: `http://${config.DASHBOARD_DOMAIN}:3100`,
   secret: config.SESSION_SECRET,
   database: drizzleAdapter(db, {
     provider: 'pg',
@@ -54,8 +54,8 @@ export const auth = betterAuth({
     defaultCookieAttributes: { sameSite: 'lax', secure: secureCookies },
   },
   trustedOrigins: [
-    `https://${config.DASHBOARD_DOMAIN}`,
-    `https://${config.ADMIN_DOMAIN}`,
+    `http://${config.DASHBOARD_DOMAIN}:3100`,
+    `http://${config.ADMIN_DOMAIN}:3100`,
     ...(config.NODE_ENV === 'production' ? [] : ['http://localhost:5173', 'http://127.0.0.1:5173']),
   ],
 })

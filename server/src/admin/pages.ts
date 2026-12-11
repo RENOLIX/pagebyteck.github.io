@@ -6,8 +6,8 @@ export function esc(v: unknown): string {
 }
 const fmtDate = (d: Date | string | null) => (d ? new Date(d).toISOString().slice(0, 16).replace('T', ' ') : '')
 const badge = (text: string, kind = '') => `<span class="badge ${kind}">${esc(text)}</span>`
-const pageUrl = (username: string) => `https://${config.PUBLIC_BASE_DOMAIN}/${username}`
-const editorUrl = (siteId: string) => `https://${config.DASHBOARD_DOMAIN}/edit/${siteId}`
+const pageUrl = (username: string) => `http://${config.PUBLIC_BASE_DOMAIN}:3100/${username}`
+const editorUrl = (siteId: string) => `http://${config.DASHBOARD_DOMAIN}:3100/edit/${siteId}`
 
 const CSS = `
 :root{--bg:#f7f8fa;--panel:#fff;--panel2:#f2f4f7;--bd:#e6e9ef;--tx:#0c1220;--mut:#667085;--acc:#2563eb;--tint:#2563eb1c;--danger:#dc2626;--r:12px}

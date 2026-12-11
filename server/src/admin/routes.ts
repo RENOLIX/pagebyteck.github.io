@@ -27,7 +27,7 @@ const csrf = (c: Context<AdminEnv>) => csrfToken(c.get('sessionToken'))
 // POST body with CSRF (token bound to session) + same-origin check; null means reject.
 async function guardedBody(c: Context<AdminEnv>): Promise<Record<string, string> | null> {
   const origin = c.req.header('origin')
-  if (origin && origin !== `https://${config.ADMIN_DOMAIN}`) return null
+  if (origin && origin !== `http://${config.ADMIN_DOMAIN}:3100`) return null
   const b = await c.req.parseBody().catch(() => ({}))
   if (!csrfOk(c.get('sessionToken'), String((b as Record<string, unknown>)._csrf ?? ''))) return null
   return b as Record<string, string>
